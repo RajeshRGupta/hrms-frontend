@@ -1,0 +1,37 @@
+export default function EmployeeTable({ employees, onDelete }) {
+  return (
+    <table className="w-full text-sm border-collapse">
+      <thead>
+        <tr className="text-left text-gray-500 border-b bg-gray-50">
+          <th className="py-3">Employee ID</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th className="text-right">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {employees.map((e) => (
+          <tr
+            key={e.id}
+            className="border-b last:border-none hover:bg-gray-50 transition"
+          >
+            <td className="py-3">{e.employee_id}</td>
+            <td>{e.full_name}</td>
+            <td>{e.email}</td>
+            <td>{e.department}</td>
+            <td className="text-right">
+              <button
+                onClick={() => onDelete(e.id)}
+                className="text-red-500 hover:underline"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
