@@ -2,31 +2,48 @@ import { useEffect, useState } from "react";
 import api from "../api/api";
 import Navbar from "../components/Navbar";
 import StatCard from "../components/StatCard";
+import { Users, UserCheck, UserX, Clock } from "lucide-react";
+import Loader from "../components/Loader";
 
 export default function Dashboard() {
   const [employees, setEmployees] = useState(0);
   const [present, setPresent] = useState(0);
   const [absent, setAbsent] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   const loadStats = async () => {
-    const empRes = await api.get("employees/");
-    setEmployees(empRes.data.length);
+    try {
+      const empRes = await api.get("employees/");
+      setEmployees(empRes.data.length);
 
-    // OPTIONAL SIMPLE LOGIC
-    const attRes = await api.get("attendance/");
-    const today = new Date().toISOString().split("T")[0];
+      const attRes = await api.get("attendance/");
+      const today = new Date().toISOString().split("T")[0];
 
-    const todayRecords = attRes.data.filter((r) => r.date === today);
+      const todayRecords = attRes.data.filter((r) => r.date === today);
 
-    setPresent(todayRecords.filter((r) => r.status === "Present").length);
-    setAbsent(todayRecords.filter((r) => r.status === "Absent").length);
+      setPresent(todayRecords.filter((r) => r.status === "Present").length);
+      setAbsent(todayRecords.filter((r) => r.status === "Absent").length);
+    } finally {
+      setLoading(false);
+    }
   };
+
 
   useEffect(() => {
     loadStats();
   }, []);
 
   const notMarked = employees - (present + absent);
+
+
+  if (loading)
+    return (
+      <>
+        <Navbar active="dashboard" />
+        <Loader />
+      </>
+    );
+
 
   return (
     <>
@@ -44,25 +61,25 @@ export default function Dashboard() {
           <StatCard
             title="Total Employees"
             value={employees}
-            icon="👥"
+            Icon={Users}
             color="bg-blue-100"
           />
           <StatCard
             title="Present Today"
             value={present}
-            icon="✅"
+            Icon={UserCheck}
             color="bg-green-100"
           />
           <StatCard
             title="Absent Today"
             value={absent}
-            icon="❌"
+            Icon={UserX}
             color="bg-red-100"
           />
           <StatCard
             title="Not Marked"
             value={notMarked < 0 ? 0 : notMarked}
-            icon="⏰"
+            Icon={Clock}
             color="bg-yellow-100"
           />
         </div>

@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { Building2 } from "lucide-react";
 
 export default function Navbar({ active }) {
   const navigate = useNavigate();
@@ -13,7 +14,10 @@ export default function Navbar({ active }) {
   return (
     <div className="bg-white shadow-sm px-6 py-4 flex justify-between items-center">
       <div className="flex items-center gap-8">
-        <h1 className="font-bold text-lg tracking-tight">👤 HRMS Lite</h1>
+        <div className="flex items-center gap-2">
+          <Building2 size={24} className="text-blue-600" />
+          <h1 className="font-bold text-lg text-gray-800">HRMS Lite</h1>
+        </div>
 
         <div className="flex gap-2">
           <button

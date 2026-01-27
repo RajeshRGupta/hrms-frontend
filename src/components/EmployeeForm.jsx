@@ -1,7 +1,7 @@
 import { useState } from "react";
 import api from "../api/api";
 
-export default function EmployeeForm({ refresh }) {
+export default function EmployeeForm({ refresh,close, setLoading }) {
   const [form, setForm] = useState({
     employee_id: "",
     full_name: "",
@@ -12,8 +12,10 @@ export default function EmployeeForm({ refresh }) {
   const submit = async (e) => {
     e.preventDefault();
     await api.post("employees/", form);
+    setLoading(true);
     setForm({ employee_id: "", full_name: "", email: "", department: "" });
     refresh();
+    close();
   };
 
  return (

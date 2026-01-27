@@ -1,7 +1,7 @@
 import { useState } from "react";
 import api from "../api/api";
 
-export default function AttendanceForm({ employees }) {
+export default function AttendanceForm({ employees, close, refresh, setLoading }) {
   const [data, setData] = useState({
     employee: "",
     date: "",
@@ -12,6 +12,9 @@ export default function AttendanceForm({ employees }) {
     e.preventDefault();
     await api.post("attendance/", data);
     alert("Attendance marked");
+    setLoading(true);
+    refresh();
+    close();
   };
 
   return (
@@ -59,5 +62,4 @@ export default function AttendanceForm({ employees }) {
       </div>
     </form>
   );
-
 }

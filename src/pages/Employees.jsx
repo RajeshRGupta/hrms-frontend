@@ -5,15 +5,18 @@ import Modal from "../components/Modal";
 import EmployeeForm from "../components/EmployeeForm";
 import EmptyState from "../components/EmptyState";
 import EmployeeTable from "../components/EmployeeTable";
+import Loader from "../components/Loader";
 
 
 export default function Employees() {
   const [employees, setEmployees] = useState([]);
   const [open, setOpen] = useState(false);
-
+  const [loading, setLoading] = useState(true);
+  
   const loadEmployees = async () => {
     const res = await api.get("employees/");
     setEmployees(res.data);
+    setLoading(false);
   };
 
   const deleteEmployee = async (id) => {
@@ -24,6 +27,17 @@ export default function Employees() {
   useEffect(() => {
     loadEmployees();
   }, []);
+
+
+  if (loading) {
+    return (
+      <>
+        <Navbar active="employees" />
+        <Loader />
+      </>
+    );
+  }
+
 
   return (
     <>
@@ -52,14 +66,14 @@ export default function Employees() {
           {employees.length === 0 ? (
             <EmptyState />
           ) : (
-            <EmployeeTable employees={employees} onDelete={deleteEmployee} />
+            <EmployeeTable employees={employees} onDelete={deleteEmployee}  />
           )}
         </div>
       </div>
 
       {open && (
         <Modal title="Add Employee" onClose={() => setOpen(false)}>
-          <EmployeeForm refresh={loadEmployees} close={() => setOpen(false)} />
+          <EmployeeForm refresh={loadEmployees} close={() => setOpen(false)} setLoading={setLoading} />
         </Modal>
       )}
     </>

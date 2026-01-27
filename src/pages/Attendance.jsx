@@ -5,13 +5,15 @@ import Modal from "../components/Modal";
 import AttendanceForm from "../components/AttendanceForm";
 import EmptyState from "../components/EmptyState";
 import AttendanceTable from "../components/AttendanceTable";
+import Loader from "../components/Loader";
 
 
 export default function Attendance() {
   const [records, setRecords] = useState([]);
   const [employees, setEmployees] = useState([]);
   const [open, setOpen] = useState(false);
-
+    const [loading, setLoading] = useState(true);
+    
   const loadEmployees = async () => {
     const res = await api.get("employees/");
     setEmployees(res.data);
@@ -20,13 +22,23 @@ export default function Attendance() {
   const loadAttendance = async () => {
     // Simple approach: show all attendance (optional improvement later)
     const res = await api.get("attendance/");
-    setRecords(res.data || []);
+      setRecords(res.data || []);
+        setLoading(false);
   };
 
   useEffect(() => {
     loadEmployees();
     loadAttendance();
   }, []);
+    
+    if (loading) {
+        return (
+        <>
+                <Navbar active="attendance" />
+                <Loader />
+            </>
+        );
+    }
 
   return (
     <>
@@ -63,6 +75,7 @@ export default function Attendance() {
       {open && (
         <Modal title="Mark Attendance" onClose={() => setOpen(false)}>
           <AttendanceForm
+            setLoading={setLoading}
             employees={employees}
             refresh={loadAttendance}
             close={() => setOpen(false)}
