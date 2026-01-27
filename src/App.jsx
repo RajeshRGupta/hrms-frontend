@@ -14,6 +14,7 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/employees" element={<Employees />} />
           <Route path="/attendance" element={<Attendance />} />
+          <Route path="/employees/:id/attendance" element={<Attendance />} />
         </Routes>
       </BrowserRouter>
     </>

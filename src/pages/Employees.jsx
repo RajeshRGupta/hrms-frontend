@@ -15,7 +15,7 @@ export default function Employees() {
   
   const loadEmployees = async () => {
     const res = await api.get("employees/");
-    setEmployees(res.data);
+    setEmployees(res.data || []);
     setLoading(false);
   };
 
